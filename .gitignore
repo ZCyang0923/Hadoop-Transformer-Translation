@@ -1,0 +1,17 @@
+# 私人配置与凭据
+config/config.yaml
+*.pem
+id_ed25519
+
+# 大型源数据与训练产物
+data/AIchallenger2017/
+models/checkpoints/*.pt
+models/opus_mt/zh_en_ct2/
+l_model/opus-2020-07-14/
+logs/*.tmp
+
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+work/

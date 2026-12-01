@@ -1,0 +1,89 @@
+project:
+  name: Hadoop-Transformer-Translation
+  version: "1.0"
+
+local:
+  project_root: "F:/Hadoop-Transformer-Translation"
+  dataset_path: "F:/Hadoop-Transformer-Translation/data/raw/initial_sample.jsonl"
+  processed_path: "F:/Hadoop-Transformer-Translation/data/processed"
+  model_path: "F:/Hadoop-Transformer-Translation/models"
+  checkpoint_path: "F:/Hadoop-Transformer-Translation/models/checkpoints"
+  opus_model_path: "F:/Hadoop-Transformer-Translation/l_model/opus-2020-07-14"
+  opus_converted_path: "F:/Hadoop-Transformer-Translation/models/opus_mt/zh_en_ct2"
+
+conda:
+  environment: "opus_mt"
+  python_version: "3.12.16"
+
+gpu:
+  device: "auto"
+  max_memory_gb: 3.5
+
+hadoop:
+  username: "jax"
+  namenode_host: "hadoop103"
+  namenode_port: 8020
+  hdfs_uri: "hdfs://ns1"
+  resourcemanager_host: "hadoop103"
+  resourcemanager_port: 8088
+  streaming_jar: "/opt/module/hadoop-3.1.3/share/hadoop/tools/lib/hadoop-streaming-3.1.3.jar"
+  install_path: "/opt/module/hadoop-3.1.3"
+
+hive:
+  host: "hadoop104"
+  port: 10000
+  database: "translation_db"
+  username: "jax"
+
+cluster:
+  nodes:
+    - hostname: "hadoop102"
+      ip: "192.168.10.102"
+    - hostname: "hadoop103"
+      ip: "192.168.10.103"
+    - hostname: "hadoop104"
+      ip: "192.168.10.104"
+
+data:
+  max_samples: 50000
+  train_ratio: 0.8
+  validation_ratio: 0.1
+  test_ratio: 0.1
+  random_seed: 42
+  max_en_chars: 500
+  max_zh_chars: 300
+
+model:
+  d_model: 256
+  num_heads: 4
+  encoder_layers: 3
+  decoder_layers: 3
+  d_ff: 512
+  dropout: 0.1
+  max_length: 128
+  vocab_size: 8000
+  pad_id: 0
+  unk_id: 1
+  bos_id: 2
+  eos_id: 3
+
+training:
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  epochs: 20
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  patience: 5
+
+search_or_translation:
+  beam_size: 4
+  max_generation_length: 128
+
+opus_mt:
+  direction: "zh-en"
+  device: "auto"
+  compute_type: "float16"
+  conversion_quantization: "float16"
+  cpu_compute_type: "int8"
+  max_input_tokens: 512
+  beam_size: 4

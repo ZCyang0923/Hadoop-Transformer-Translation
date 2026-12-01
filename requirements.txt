@@ -1,0 +1,13 @@
+# 安装到新建的 opus_mt (Python 3.12.16) 环境；不要升级用户现有 nlp 环境。
+# 本机原 nlp 环境已验证 torch 2.15.0+cu132；CTranslate2 GPU 还需 CUDA 12.x runtime。
+torch>=2.2
+pandas>=2.1
+numpy>=1.26
+sentencepiece>=0.2.3
+sacrebleu>=2.4
+ctranslate2>=4.9.1
+streamlit>=1.36
+PyYAML>=6.0
+matplotlib>=3.8
+scikit-learn>=1.4
+pytest>=8.0
